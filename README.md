@@ -45,11 +45,9 @@ node cnki-search.mjs -k "<keyword>" [options]
 | Code | Source / 来源 |
 |------|-------------|
 | `cssci` | CSSCI (default) |
+| `pku` | PKU / 北大核心 |
 | `cscd` | CSCD |
 | `ei` | EI |
-| `sci` | SCI |
-| `pku` | PKU / 北大核心 |
-| `ami` | AMI |
 | `all` | No filter / 不限来源 |
 
 Multiple sources can be combined: `-s cssci,cscd`

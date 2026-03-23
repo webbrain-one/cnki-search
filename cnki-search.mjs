@@ -46,11 +46,9 @@ const FIELD_MAP = {
 
 const SOURCE_FILTERS = {
   cssci:  { key: "P0209", title: "CSSCI", value: "P0209" },
-  cscd:   { key: "P0207", title: "CSCD",  value: "P0207" },
-  ei:     { key: "P0214", title: "EI",    value: "P0214" },
-  sci:    { key: "P0211", title: "SCI",   value: "P0211" },
-  pku:    { key: "P0201", title: "北大核心", value: "P0201" },
-  ami:    { key: "P0223", title: "AMI",   value: "P0223" },
+  pku:    { key: "P0202", title: "北大核心", value: "P0202" },
+  cscd:   { key: "P0201", title: "CSCD",  value: "P0201" },
+  ei:     { key: "P0210", title: "EI",    value: "P0210" },
 };
 
 // ── Sort mapping ─────────────────────────────────────────────────────────────
@@ -176,8 +174,16 @@ function parseSearchResults(html) {
     const author = authorMatch ? authorMatch[1].replace(/<[^>]+>/g, "").trim() : "";
     const sourceMatch = row.match(/class="source">(.*?)<\/td>/s);
     const source = sourceMatch ? sourceMatch[1].replace(/<[^>]+>/g, "").trim() : "";
+    const quoteMatch = row.match(/class="quoteCnt"[^>]*>(\d+)<\/a>/);
+    const quoteCount = quoteMatch ? parseInt(quoteMatch[1]) : 0;
+    const downloadMatch = row.match(/class="downloadCnt"[^>]*>(\d+)<\/a>/);
+    const downloadCount = downloadMatch ? parseInt(downloadMatch[1]) : 0;
+    const dataTypeMatch = row.match(/class="data">\s*<span>([^<]+)<\/span>/);
+    const dataType = dataTypeMatch ? dataTypeMatch[1].trim() : "";
+    const resourceMatch = row.match(/data-resource="([^"]+)"/);
+    const resource = resourceMatch ? resourceMatch[1] : "";
 
-    articles.push({ title, author, source, date, fileid, dbname, articleV });
+    articles.push({ title, author, source, date, fileid, dbname, articleV, quoteCount, downloadCount, dataType, resource });
   }
   return { total, articles };
 }
@@ -214,8 +220,8 @@ Search Fields (-f, --field):
   RF  参考文献           SU  主题
 
 Source Filters (-s, --source, comma-separated):
-  cssci  CSSCI (default)   cscd   CSCD      ei    EI
-  sci    SCI               pku    北大核心   ami   AMI
+  cssci  CSSCI (default)   pku    北大核心
+  cscd   CSCD              ei     EI
   all    不限来源
 
 Sort Options (--sort):
@@ -277,6 +283,7 @@ function formatResults(articles, total, opts) {
   articles.forEach((a, i) => {
     lines.push(`${i + 1}. ${a.title}`);
     lines.push(`   Author: ${a.author || "N/A"} | Source: ${a.source || "N/A"} | Date: ${a.date}`);
+    lines.push(`   Cited: ${a.quoteCount} | Downloads: ${a.downloadCount} | Type: ${a.dataType || "N/A"} | Resource: ${a.resource || "N/A"}`);
     lines.push(`   FileID: ${a.fileid} | DB: ${a.dbname}`);
     lines.push("");
   });

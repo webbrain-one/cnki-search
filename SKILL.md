@@ -7,7 +7,7 @@ description: Use when searching Chinese academic literature on CNKI (知网). Tr
 
 ## Overview
 
-Search Chinese academic literature on CNKI via a public mirror. Supports multiple search fields, source filters (CSSCI, CSCD, EI, SCI, etc.), and sort options. **No login or authentication needed.**
+Search Chinese academic literature on CNKI via a public mirror. Supports multiple search fields, source filters (CSSCI, CSCD, EI, PKU), and sort options. Returns title, author, source, date, citation count, download count, data type, and resource type. **No login or authentication needed.**
 
 ## Usage
 
@@ -33,11 +33,9 @@ node ~/.claude/skills/cnki-search/cnki-search.mjs -k "<keyword>" [options]
 | Code | Source |
 |------|--------|
 | cssci | CSSCI (default) |
+| pku | 北大核心 |
 | cscd | CSCD |
 | ei | EI |
-| sci | SCI |
-| pku | 北大核心 |
-| ami | AMI |
 | all | 不限来源 |
 
 ### Sort Options (`--sort`)
