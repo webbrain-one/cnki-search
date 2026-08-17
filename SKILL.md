@@ -55,6 +55,7 @@ node ~/.claude/skills/cnki-search/cnki-search.mjs -k "<keyword>" [options]
 | Flag | Description |
 |------|-------------|
 | `-k, --keyword` | Search keyword (required) |
+| `--mirror` | Mirror base URL, default `http://124.221.61.170:3344`; can also set `MIRROR_HOST` / `MIRROR_PORT` |
 | `-n, --limit` | Max results (default: 20) |
 | `-p, --page` | Starting page (default: 1) |
 | `--json` | Output as JSON |

@@ -71,6 +71,7 @@ Multiple sources can be combined: `-s cssci,cscd`
 | Flag | Description / 说明 |
 |------|-------------------|
 | `-k, --keyword` | Search keyword (required) / 搜索关键词（必填） |
+| `--mirror` | Mirror base URL, default `http://124.221.61.170:3344`; can also set `MIRROR_HOST` / `MIRROR_PORT` / 镜像地址，默认 `http://124.221.61.170:3344`，也可设置 `MIRROR_HOST` / `MIRROR_PORT` 环境变量 |
 | `-n, --limit` | Max results, default 20 / 最大结果数，默认 20 |
 | `-p, --page` | Starting page, default 1 / 起始页，默认 1 |
 | `--json` | Output as JSON / 以 JSON 格式输出 |
